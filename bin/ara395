@@ -1,0 +1,49 @@
+#!/bin/sh
+# ARA 395 - Mecanica celeste em Dylan (Open Dylan).
+# Localiza o dylan-compiler: $DYLAN_COMPILER, $OPEN_DYLAN_HOME/bin,
+# ~/dylan-ara395/bin, ./opendylan/bin ou dylan-compiler no PATH.
+# Compila o nucleo Dylan para build/ na primeira chamada (ou quando
+# o fonte muda) e executa o binario; o nucleo e todo Dylan.
+set -eu
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+PATH="${PATH:-/usr/bin:/bin}:/usr/bin:/bin"
+export PATH
+BIN="$DIR/build/ara395-bin"
+if [ -x "$BIN" ] && [ "$BIN" -nt "$DIR/src/ara395.dylan" ] && [ "$BIN" -nt "$DIR/src/library.dylan" ]; then
+    exec "$BIN" "$@"
+fi
+if [ -n "${DYLAN_COMPILER:-}" ]; then
+    COMPILER=$DYLAN_COMPILER
+elif [ -n "${OPEN_DYLAN_HOME:-}" ] && [ -x "$OPEN_DYLAN_HOME/bin/dylan-compiler" ]; then
+    COMPILER=$OPEN_DYLAN_HOME/bin/dylan-compiler
+elif [ -n "${HOME:-}" ] && [ -x "$HOME/dylan-ara395/bin/dylan-compiler" ]; then
+    COMPILER=$HOME/dylan-ara395/bin/dylan-compiler
+elif [ -x /home/hatch/dylan-ara395/bin/dylan-compiler ]; then
+    COMPILER=/home/hatch/dylan-ara395/bin/dylan-compiler
+elif [ -x "$DIR/opendylan/bin/dylan-compiler" ]; then
+    COMPILER=$DIR/opendylan/bin/dylan-compiler
+else
+    COMPILER=dylan-compiler
+fi
+mkdir -p "$DIR/build/user-root"
+OPEN_DYLAN_USER_ROOT="$DIR/build/user-root"
+export OPEN_DYLAN_USER_ROOT
+cd "$DIR/build"
+"$COMPILER" -build "$DIR/src/ara395.lid" > "$DIR/build/build.log" 2>&1 || {
+    cat "$DIR/build/build.log" >&2
+    exit 1
+}
+for cand in "$DIR/build/_build/bin/ara395" "$DIR/build/bin/ara395" \
+            "$DIR/build/user-root/bin/ara395" \
+            "$DIR/build/user-root/build/ara395/ara395" \
+            "$DIR/src/_build/bin/ara395" "$DIR/_build/bin/ara395"; do
+    if [ -x "$cand" ]; then
+        # Link simbolico, nao copia: o executavel acha as .so do
+        # Open Dylan pelo rpath relativo a sua propria pasta.
+        ln -sf "$cand" "$BIN"
+        exec "$BIN" "$@"
+    fi
+done
+echo "ara395: binario compilado nao encontrado; veja build/build.log" >&2
+cat "$DIR/build/build.log" >&2
+exit 1
