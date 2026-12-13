@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Open Dylan 2026.2 (release oficial)
+        run: |
+          curl -sL -o /tmp/opendylan.tar.bz2 \
+            https://github.com/dylan-lang/opendylan/releases/download/v2026.2.0/opendylan-2026.2-x86_64-linux.tar.bz2
+          mkdir -p "$HOME/dylan-ara395"
+          tar xjf /tmp/opendylan.tar.bz2 -C "$HOME/dylan-ara395" \
+            --strip-components=1 --no-same-owner
+          "$HOME/dylan-ara395/bin/dylan-compiler" -version
+      - name: Testes
+        run: |
+          chmod +x bin/ara395
+          ./bin/ara395 --version
+          sh tests/testes.sh
+      - name: Gráfico determinístico
+        run: |
+          ./bin/ara395 grafico > assets/grafico.svg
+          git diff --exit-code assets/grafico.svg
