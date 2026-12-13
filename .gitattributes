@@ -1,0 +1,2 @@
+*.dylan linguist-detectable=true linguist-language=Dylan
+*.lid linguist-detectable=true linguist-language=Dylan
