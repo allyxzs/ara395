@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="220" viewBox="0 0 820 220">
+  <rect width="820" height="220" fill="#0d1b2e"/>
+  <rect x="14" y="14" width="792" height="192" fill="none" stroke="#c9a227" stroke-width="2"/>
+  <rect x="22" y="22" width="776" height="176" fill="none" stroke="#33507a" stroke-width="1"/>
+  <circle cx="70" cy="46" r="2" fill="#e8dcc0"/>
+  <circle cx="740" cy="52" r="2" fill="#e8dcc0"/>
+  <circle cx="700" cy="176" r="2" fill="#e8dcc0"/>
+  <circle cx="96" cy="182" r="2" fill="#e8dcc0"/>
+  <circle cx="760" cy="110" r="1.6" fill="#7fa3c8"/>
+  <circle cx="52" cy="116" r="1.6" fill="#7fa3c8"/>
+  <g>
+    <circle cx="150" cy="110" r="82" fill="none" stroke="#c9a227" stroke-width="3"/>
+    <circle cx="150" cy="110" r="64" fill="none" stroke="#c9a227" stroke-width="1"/>
+    <circle cx="150" cy="110" r="46" fill="none" stroke="#7fa3c8" stroke-width="1"/>
+    <circle cx="150" cy="110" r="28" fill="#1d4e79" stroke="#c9a227" stroke-width="2"/>
+    <line x1="150" y1="110" x2="150" y2="36" stroke="#e8dcc0" stroke-width="3"/>
+    <line x1="150" y1="110" x2="202" y2="142" stroke="#c9a227" stroke-width="4"/>
+    <circle cx="150" cy="28" r="6" fill="#c9a227"/>
+    <circle cx="214" cy="110" r="4" fill="#e8dcc0"/>
+    <circle cx="150" cy="192" r="4" fill="#7fa3c8"/>
+    <circle cx="86" cy="110" r="4" fill="#e8dcc0"/>
+    <circle cx="150" cy="110" r="5" fill="#c9a227"/>
+  </g>
+  <text x="520" y="58" text-anchor="middle" font-family="Georgia,serif" font-size="14" letter-spacing="4" fill="#b8a888">RELÓGIO ASTRONÔMICO DA TORRE</text>
+  <text x="520" y="116" text-anchor="middle" font-family="Georgia,serif" font-size="54" fill="#e8dcc0">ARA 395</text>
+  <text x="520" y="150" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#e8dcc0">Mecânica celeste em Dylan</text>
+  <text x="520" y="182" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="17" fill="#c9a227">O céu, em engrenagens</text>
+</svg>
